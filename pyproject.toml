@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hf-model-audit"
+version = "0.1.0"
+description = "Audit Hugging Face model repositories for license, file layout, safetensors metadata and redistribution risks."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "piolpro"}]
+
+[project.scripts]
+hf-model-audit = "hf_model_audit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
