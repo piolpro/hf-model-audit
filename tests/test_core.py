@@ -19,5 +19,10 @@ class HfTests(unittest.TestCase):
     def test_executable_warning(self):
         self.assertTrue(any(x["path"] == "setup.exe" for x in audit_files(["setup.exe"])["findings"]))
 
+    def test_extensionless_filename_is_not_a_weight(self):
+        report = audit_files(["README.md", "bin", "pt", "LICENSE"])
+        self.assertEqual(report["weight_files"], [])
+        self.assertIn("HF002", {x["rule"] for x in report["findings"]})
+
 if __name__ == "__main__":
     unittest.main()

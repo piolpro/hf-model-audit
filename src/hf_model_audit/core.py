@@ -16,7 +16,7 @@ def audit_files(files, metadata=None):
     lower = [x.lower() for x in files]
     if not any(x in {"license", "license.txt", "license.md"} for x in lower) and not metadata.get("license"):
         findings.append(finding("HF001", "warning", "no license file or license metadata found", "license"))
-    weight_files = [x for x in files if x.lower().rsplit(".", 1)[-1] in {s.lstrip('.') for s in WEIGHT_SUFFIXES} or x.lower().endswith(tuple(WEIGHT_SUFFIXES))]
+    weight_files = [x for x in files if x.lower().endswith(tuple(WEIGHT_SUFFIXES))]
     if not weight_files:
         findings.append(finding("HF002", "warning", "no common model weight files found"))
     if weight_files and not any(x.lower().endswith((".safetensors", ".gguf")) for x in weight_files):
